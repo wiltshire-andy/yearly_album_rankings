@@ -27,6 +27,14 @@
 - **Fix:** editing a genre then clicking a summary button no longer swallows the click (genre edits refresh only the counter chips).
 - **Dashboard tweaks:** title and header in sentence case ("Andy Charlie's best albums of 2026", "Best albums"). Ranking trends has only Top 25 (default) and All, and its x axis is to scale in time (month lines, a tick per update). Intro drops "Here's the latest."; full ranking description rewritten, year filled in from the data.
 
+## Dec 16 to 24, 2026: songs page
+
+- **New Songs page** (`site/songs.html`), live since Dec 24, with Albums/Songs tabs on both pages. It shows the "2026 😤" Spotify playlist in playlist order: toggleable and sortable columns, separators every 10 tracks, a cutoff line after #100, rank history and moves.
+- **Updates:** `python tools/songs.py` → Sync all from Spotify → review adds/cuts → Save → fix genres → Preview → Publish. Each sync saves that day's order as a snapshot (`data/songs/<year>/<list>/<date>.csv`). Walkthrough and file formats are in README.md.
+- **Data so far:** 2 snapshots (Dec 16: 129 tracks, Dec 24: 135), ranked through #50. Every published track has a genre, popularity and a play count.
+- **Spotify access:** Charlie's existing developer key, app-only (no login), so it reads any playlist not set to private on Spotify. The key lives in `data/songs/.local/` (gitignored), with private playlists and play totals. Fallback if the key stops working: an Exportify CSV, or pasted track links when only the order changed (not yet tested on his account).
+- **Last.fm dropped:** its API keys need a paid Pro subscription since Dec 1, 2026.
+
 ## Decisions to remember
 
 - **Rank respects stars.** No lower-rated album above a higher-rated one. `build.py` blocks deploys that break this.
@@ -35,6 +43,11 @@
 - **Remaining badges:** New and Hot debut. Surging, Slipping, Staple and Back were dropped as confusing.
 - **Removed sections:** Vibe map, Movers, New entries, Re-ratings and Genre mix (genre mix isn't meaningful without genre families).
 - **Colors:** Artsy is teal and Aggressive is amber, so they don't clash with the blue/red used for moves. Hot debut is pink.
+- **Songs: custom order is the Spotify playlist order.** Tracks below "Ranked through #" get no number and no 10-track separators.
+- **Songs: a single and its album version are one song,** so rank history and hand-edited genres carry over when one replaces the other.
+- **Songs: genres** come from the album tags first (by album, then artist), then Spotify's artist genre, then hand edits, which survive later syncs.
+- **Songs: popularity** (Spotify's 0 to 100 score) stands in for stream counts. Spotify's docs say it was removed, so it may vanish. "My plays" are Charlie's streams of 30 seconds or more from his listening history; only per-track totals are kept.
+- **Songs: the 🤨 and 🤯 playlists stay local** unless made public in the app.
 - **Commit email:** commits to the repo must use the no-reply address `76854138+ambilixer@users.noreply.github.com`. GitHub's email privacy setting blocks the Gmail address.
 
 ## Next up
@@ -51,10 +64,10 @@
 6. **Parked ideas:**
    - genre families (to bring back a genre view)
    - RYM bookmarklet for community averages
-   - Last.fm listener counts as an "obscurity" axis
 
 ## Picking up
 
 - Repo: `ambilixer/yearly_album_rankings`. See README.md for data formats and the app walkthrough.
+- Songs updates: `python tools/songs.py` (see README.md, "The songs page").
 - Local preview: `python tools/build.py`, then `cd site && python -m http.server`.
 - Force a retry of failed art/date lookups: Actions tab → "Build and deploy dashboard" → Run workflow → tick retry.
