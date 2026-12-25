@@ -7,3 +7,5 @@ __pycache__/
 data/.draft-*.json
 # songs: private playlists, the Spotify key, listening history totals
 data/songs/.local/
+# raw Spotify data downloads (listening history and account details), never published
+data/raw/spotify/
