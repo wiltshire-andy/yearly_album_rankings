@@ -199,8 +199,10 @@
   });
   $("publish").onclick = act(async () => {
     const pub = ST.lists.filter((l) => l.public && l.ids.length);
-    if (!pub.length) throw new Error("Sync a public playlist first.");
-    if (!confirm(`Publish ${pub.map((l) => `“${l.name}” (${plural(l.ids.length, "track")})`).join(" and ")} to your public site?`)) return;
+    if (!pub.length && ST.lists.some((l) => l.public)) throw new Error("Sync a public playlist first.");
+    const ask = pub.length ? `Publish ${pub.map((l) => `“${l.name}” (${plural(l.ids.length, "track")})`).join(" and ")} to your public site?`
+      : "No playlist is public, so this takes the songs off your site and hides the Songs tab. Go ahead?";
+    if (!confirm(ask)) return;
     $("publish").disabled = true; status("Publishing…");
     try {
       const r = await api("/api/publish", {});

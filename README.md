@@ -59,6 +59,8 @@ This pulls the latest from GitHub and opens http://localhost:8778. Then:
 4. **My plays (optional).** Drop in Spotify's extended streaming history for my play counts.
 5. **Preview**, then **Publish**.
 
+**To hide the songs page for a while,** untick **Public** on every playlist and Publish. The Songs tab disappears from the site, while syncing, editing and Preview keep working on your computer. Tick it again and Publish to bring it back with its full history.
+
 Each sync saves the order as that day's snapshot, which is what moves, adds and cuts are worked out from. A single and its album version count as the same song.
 
 | File | Columns |
